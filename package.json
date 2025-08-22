@@ -1,0 +1,22 @@
+{
+  "name": "e2e_framework",
+  "version": "1.0.0",
+  "description": "E2E framework testing cypress",
+  "main": "index.js",
+  "scripts": {
+    "test": "test",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --browser chrome"
+  },
+  "keywords": [
+    "e2e",
+    "automation",
+    "framework",
+    "cypress"
+  ],
+  "author": "carlosrivadeneira",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^15.0.0"
+  }
+}

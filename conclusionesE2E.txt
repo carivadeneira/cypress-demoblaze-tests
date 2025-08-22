@@ -1,0 +1,18 @@
+# Conclusiones del proyecto E2E con Cypress en Demoblaze
+
+1. Cypress facilita la automatización de flujos de usuario reales, ya que maneja asíncronamente el DOM, esperas y validaciones de forma natural.
+
+2. Durante el desarrollo se presentaron retos con los modales de Bootstrap y las alertas de SweetAlert. Estos elementos no desaparecen del DOM al cerrarse, por lo que fue necesario usar not.be.visible en lugar de not.exist.
+
+3. Se aplicó force: true en algunos clicks para manejar situaciones donde un modal cubría botones o enlaces. Esto permitió que el flujo continuara de forma estable.
+
+4. Se implementaron validaciones adicionales para asegurar la consistencia del flujo:
+   - Confirmar que los productos agregados al carrito estén visibles en la tabla.
+   - Validar que el modal de confirmación muestre un Id y Amount.
+   - Garantizar que, al finalizar, el sistema regrese a la página principal (index.html).
+
+5. El proyecto demuestra un ejemplo práctico de un test E2E robusto, que puede adaptarse a aplicaciones reales que usen modales, APIs de carrito y confirmaciones dinámicas.
+
+6. El aprendizaje principal fue entender cómo Cypress maneja la espera de elementos dinámicos y cómo adaptar las validaciones cuando el DOM conserva elementos ocultos.
+
+En conclusión, Cypress se confirma como una herramienta poderosa y sencilla para QA Automation, permitiendo cubrir escenarios críticos como flujos de compra de extremo a extremo en aplicaciones web.

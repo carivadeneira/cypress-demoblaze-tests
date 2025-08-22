@@ -1,0 +1,24 @@
+# Conclusiones - Pruebas de API con Cypress (Demoblaze)
+
+## Hallazgos principales
+1. El endpoint de *signup* permite crear usuarios nuevos y rechaza duplicados.
+   - En algunos casos, el backend responde con un body vacío incluso en éxito.
+   - Se adaptó la prueba para aceptar tanto cuerpo vacío como mensajes de confirmación.
+
+2. El endpoint de *login* devuelve un token solo con credenciales correctas.
+   - Con password incorrecto, el servicio responde igualmente con status 200 pero sin token.
+   - Esto obligó a validar el contenido del body en lugar de solo el código de estado.
+
+3. Se identificó que el backend de Demoblaze es inconsistente en el formato de las respuestas.
+   - A veces devuelve JSON con propiedad Auth_token.
+   - Otras veces devuelve texto plano con mensajes de error o éxito.
+
+## Estrategias aplicadas
+- Se generó un *usuario único por ejecución* usando un timestamp (cypress_user_<timestamp>), evitando colisiones entre corridas.
+- Las aserciones fueron diseñadas de forma flexible, buscando palabras clave (success, exist, token, wrong) en el body.
+- Se priorizó validar *presencia o ausencia de token* en login para diferenciar casos positivos y negativos.
+
+## Conclusión
+Cypress demostró ser una herramienta eficaz para validar APIs REST simples mediante cy.request.  
+Las pruebas desarrolladas cubren los flujos básicos de *registro y autenticación* en Demoblaze, tolerando las inconsistencias del backend.  
+Esto permitió construir un set de pruebas *robusto y reutilizable, listo para integrarse en pipelines de **CI/CD*.
